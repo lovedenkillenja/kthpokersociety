@@ -17,6 +17,7 @@ To be deleted on GitHub by Love (Branches page, trash icon); agents could not de
 | `work/wave2` | `9d34ad81ee` | 2026-11-14 |Table and lobby redesign, stakes, timeout fixes (PR #3) |
 | `work/wave3` | `abd4b9d2cc` | 2026-11-16 |Chips, sound, animation, open lobby |
 | `work/welcome-ping` | `99e3d5e97f` | 2026-11-16 |`welcome` Edge Function |
+| `work/cleanup` | `b71ee31599` | 2026-12-05 | The cleanup itself (now in `main`) |
 
 `work/cloudflare` is kept until Cloudflare's production branch is switched to `main` (see `docs/HOSTING.md`), then deleted.
 
