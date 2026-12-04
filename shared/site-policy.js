@@ -1,9 +1,9 @@
 // Site policy for the Cloudflare Pages middleware (functions/_middleware.js).
-// Mirrors netlify.toml: the security headers and the forced-404 list must stay identical
-// (checked by game/tests/cloudflare-config.test.js). Cloudflare Pages `_redirects` cannot
-// return 404, so the middleware enforces the block list instead.
+// SECURITY_HEADERS must stay identical to the _headers file (checked by
+// game/tests/cloudflare-config.test.js). Cloudflare Pages `_redirects` cannot return 404,
+// so the middleware enforces the block list.
 
-// Same values as the [[headers]] for = "/*" block in netlify.toml and the _headers file.
+// Same values as the /* block in the _headers file.
 export const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -12,10 +12,10 @@ export const SECURITY_HEADERS = {
   "Permissions-Policy": "accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)",
 };
 
-// Same entries as the forced-404 [[redirects]] in netlify.toml ("/x/*" blocks /x and everything below it).
+// Repository files that are not part of the site ("/x/*" blocks /x and everything below it).
 export const BLOCKED = [
-  "/docs/*", "/supabase/*", "/netlify/*", "/functions/*", "/shared/*",
-  "/AGENTS.md", "/CLAUDE.md", "/README.md", "/netlify.toml", "/.gitignore", "/_headers", "/_redirects",
+  "/docs/*", "/supabase/*", "/functions/*", "/shared/*",
+  "/AGENTS.md", "/CLAUDE.md", "/README.md", "/.gitignore", "/_headers",
   "/game/tests/*", "/game/scripts/*", "/game/README.md",
 ];
 

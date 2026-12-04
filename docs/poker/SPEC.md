@@ -5,7 +5,7 @@
 2. Mobile first: most players are on phones, portrait, one thumb. Desktop works but is secondary.
 3. Fair and cheat-proof: the server shuffles, deals and judges. A player must never see others' hole cards or modify chips from dev tools.
 4. Only signed-in society members play. Guests see the landing and explainer only.
-5. Cheap to host: static files on Netlify and the Supabase free tier. No servers to maintain.
+5. Cheap to host: static files on Cloudflare Pages and the Supabase free tier. No servers to maintain.
 6. Known hard parts: side pots with several all-ins, split pots and odd chips (first player left of the button), disconnects (timer and auto-fold), chip conservation (`supabase/checks/chip_conservation.sql`), concurrency (per-table row lock), secure shuffle (server side, `crypto.getRandomValues`).
 
 ## Variant

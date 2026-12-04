@@ -1,5 +1,5 @@
-// Runtime-neutral game gate logic, shared by the Netlify edge function
-// (netlify/edge-functions/game-gate.js) and the Cloudflare Pages middleware (functions/_middleware.js).
+// Game gate logic used by the Cloudflare Pages middleware (functions/_middleware.js).
+// Kept free of Cloudflare APIs so it can be unit tested with node --test.
 // Uses only web-standard APIs (Request, Response, URL, crypto.subtle, TextEncoder).
 // The dev code and cookie secret are passed in by the runtime wrapper from its env vars
 // (DEV_CODE, DEV_COOKIE_SECRET). Neither value is in the repository. If either is missing

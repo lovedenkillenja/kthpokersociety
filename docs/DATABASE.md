@@ -4,10 +4,25 @@ There are two separate Supabase projects (Postgres + Auth). Both belong to the s
 
 | Project | Id | Region | Contains |
 |---|---|---|---|
-| Members and game | `tibyyjnghhwwcxvlwmiq` | eu-west-3 | Auth users, `members`, chips, poker tables, hands, referrals, Edge Functions `table` and `act` |
-| Applications | `hrdqlaurdzyueviplbmj` ("kthps-prototype-2") | eu-north-1 | Only `board_applications` (board applications from the website form) |
+| "KTH Poker Society – Members & Game" | `tibyyjnghhwwcxvlwmiq` | eu-west-3 | Auth users, `members`, chips (`chip_ledger`), poker tables, hands, referrals. Edge Functions `table`, `act` (game), `welcome` (notice mail + member sheet) |
+| "KTH Poker Society – Applications" | `hrdqlaurdzyueviplbmj` | eu-north-1 | `board_applications`, private storage bucket `applicant-cvs`. Edge Function `apply` |
 
-Schema snapshots (structure only, no data): `supabase/schema/members-project.md` and `supabase/schema/applications-project.md`. Migrations: `supabase/migrations/` (members project). The applications project has no migration files in the repo; its snapshot is the reference.
+Both are on the free plan in the same organization, owned by Love's Supabase account. Free projects pause after a week without activity; restore from the dashboard.
+
+Schema snapshots (structure only, no data): `supabase/schema/members-project.md` and `supabase/schema/applications-project.md`. They are the reference for what the migration files do not cover.
+
+## Migrations: which file belongs to which project
+All files are in `supabase/migrations/` and all are applied. Never edit an applied file; add a new one.
+- **Applications project:** files whose name contains `applications_` (`20261116120000_applications_ip_hash`, `20261116120100_applications_insert_via_function_only`, `20261116130000_applications_cv_upload`). The first two migrations of that project (`create_board_applications`, `board_applications_extra_fields`) were applied before the repo tracked migrations and exist only in the database history and the schema snapshot.
+- **Members project:** every other file. The project's first migration (`create_members`) and two small fixes applied on 2026-11-02 (`m7_1_fix_redeem_btrim`, `m7_1_referral_config_search_path`) are not separate files; their effect is in `20261102170000_m7_1_referrals.sql` and the schema snapshot.
+- Dry-run scripts used before applying: `supabase/checks/*_rollback_test.sql`. Chip conservation check: `supabase/checks/chip_conservation.sql`.
+
+## Edge Functions
+Source in `supabase/functions/` (`_shared/` is used by all four; `supabase/config.toml` sets the entrypoints and `verify_jwt`). Deploy with the Supabase CLI on Love's Mac (`supabase functions deploy <name> --project-ref <id>`, needs `supabase login`) or the Supabase MCP `deploy_edge_function`. `table`, `act`, `welcome` require a signed-in user (JWT); `apply` does not (honeypot, fill-time check and hashed-IP rate limit instead).
+
+Secrets are set per project (Supabase dashboard → Edge Functions → Secrets, or `supabase secrets set`). Names only, never values in the repo: `MAIL_TRANSPORT` (`resend`), `RESEND_API_KEY`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, `SOCIETY_NOTICE_ADDRESS`, `WELCOME_MEMBER_MAIL` (unset = off), `SHEET_WEBHOOK_URL`, `SHEET_WEBHOOK_TOKEN`, `APPLY_IP_SALT`. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by Supabase. Mail goes through Resend from `onboarding@resend.dev`, which only delivers to the society inbox until the domain is verified at Resend.
+
+Auth email template ("Confirm signup", with the sign-up code): `supabase/templates/`. Auth settings (Site URL `https://kthpokersociety.se`, redirect URLs, SMTP) are dashboard-only; ask Love before changing them.
 
 ## How to see the data
 

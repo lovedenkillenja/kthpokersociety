@@ -60,9 +60,9 @@ test("buildReferralUrl constructs valid invite URLs across production and branch
   const trailingSlash = buildReferralUrl("KTH9268X", "https://kthpokersociety.se/");
   assert.equal(trailingSlash, "https://kthpokersociety.se/game/?ref=KTH9268X");
 
-  // Netlify branch deploy origin
-  const branchUrl = buildReferralUrl("23456789", "https://poker-game--kthpokersociety-v3.netlify.app");
-  assert.equal(branchUrl, "https://poker-game--kthpokersociety-v3.netlify.app/game/?ref=23456789");
+  // Cloudflare Pages preview origin
+  const branchUrl = buildReferralUrl("23456789", "https://work-x.kthpokersociety.pages.dev");
+  assert.equal(branchUrl, "https://work-x.kthpokersociety.pages.dev/game/?ref=23456789");
 
   // Invalid code falls back to base URL without ?ref
   const invalidUrl = buildReferralUrl("BADCODE", "https://kthpokersociety.se");

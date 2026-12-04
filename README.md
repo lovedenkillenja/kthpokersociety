@@ -1,8 +1,8 @@
 # KTH Poker Society
 
-Website and play-money poker game for KTH Poker Society (a student association at KTH Royal Institute of Technology).
+Website and play-money poker game for KTH Poker Society, a student association at KTH Royal Institute of Technology.
 
-- Start here: `AGENTS.md` (rules for agents) and `docs/PROJECT.md` (overview, infrastructure map, current state, open issues).
-- Databases and where to find data: `docs/DATABASE.md`. Schema snapshots: `supabase/schema/`.
-- Live site: https://kthpokersociety.se (branch `v3-merged-design`, deployed by Netlify on every push).
-- Static site, no build step: `index.html` is the whole website; the game lives in `game/`.
+- Live: https://kthpokersociety.se (Cloudflare Pages, deploys from `main`).
+- Start here: `docs/PROJECT.md` (what is where, current state, open issues), then `AGENTS.md` (rules for agents).
+- No build step. `index.html` is the website, `game/` the game, `functions/` + `shared/` the Cloudflare middleware, `supabase/` the databases and Edge Functions.
+- Tests: `node --test` from the repo root.

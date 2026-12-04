@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 const env = { DEV_CODE: "4321", DEV_COOKIE_SECRET: "test-secret" };
-globalThis.Netlify = { env: { get: (k) => env[k] } };
-const { default: gate, safeNext } = await import("../../netlify/edge-functions/game-gate.js");
+const { handleGate, safeNext } = await import("../../shared/game-gate-core.js");
+// Same call shape as functions/_middleware.js: env is read on every request.
+const gate = (request, c) => handleGate(request, { code: env.DEV_CODE, secret: env.DEV_COOKIE_SECRET, next: () => c.next() });
 
 const ctx = () => { const c = { passed: false, next() { c.passed = true; return new Response("GAME"); } }; return c; };
 const get = (path, headers = {}) => new Request("https://kthpokersociety.se" + path, { headers });

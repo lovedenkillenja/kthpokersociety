@@ -7,4 +7,4 @@ Rules and data model: `../docs/poker/SPEC.md`. Visual rules: `../docs/poker/STYL
 - `lib/`, `ui/`, `styles/` client code
 - `tests/` run with `node --test` from the repository root
 
-The game is NOT public yet: `netlify.toml` redirects `/game` to the home page. Test it on the branch deploy.
+The game is NOT public yet: `functions/_middleware.js` puts `/game` behind a developer code (`docs/HOSTING.md`). Design harnesses with mock data, no network: `dev/table-harness.html`, `dev/lobby-harness.html`. Practice mode (bots, no login): `practice/`.

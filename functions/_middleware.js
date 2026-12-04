@@ -1,11 +1,10 @@
 // Cloudflare Pages middleware: runs for every request before static assets.
-// 1. /game and /game/* go through the server-side dev-code gate (same logic as the Netlify
-//    edge function, shared/game-gate-core.js). Env vars DEV_CODE and DEV_COOKIE_SECRET are set
-//    as encrypted secrets in the Pages project; if either is missing the gate stays closed.
+// 1. /game and /game/* go through the server-side dev-code gate (shared/game-gate-core.js).
+//    Env vars DEV_CODE and DEV_COOKIE_SECRET are set as encrypted secrets in the Pages project; if either is missing the gate stays closed.
 // 2. Repository files that are not part of the site get a 404 (Pages _redirects cannot do 404).
 // 3. The security headers are added to every response, because Pages does not apply _headers
 //    to responses produced by Functions.
-// To launch the game: remove the isGamePath branch below (and the Netlify edge function).
+// To launch the game: remove the isGamePath branch below.
 
 import { handleGate } from "../shared/game-gate-core.js";
 import { SECURITY_HEADERS, normalizePath, isBlocked, isGamePath } from "../shared/site-policy.js";

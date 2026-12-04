@@ -1,6 +1,6 @@
 # Game milestone log (historical, M1 to M7.1)
 
-This is the history of how the game was built. For the current state and open issues, read `docs/PROJECT.md`. Entries are newest first.
+This is the history of how the game was built. Current state and open issues: `docs/PROJECT.md`. Branch and hosting names in this log are historical. Entries are newest first.
 
 ## Status
 M1 skeleton (`game/`), M2 pure poker engine (`game/engine/` + `game/tests/engine.test.js`), M3a tables migration, M3b+M3c (`supabase/migrations/20261102020000_hand_persistence_tx.sql` applied + Edge Functions `table` and `act` deployed to `tibyyjnghhwwcxvlwmiq`), M4 heads-up table UI, M5 (3–6 players, 30s action timers, 2x-timeout sit-out, and 30-minute idle table cleanup), M6 (visual & UX polish), M6.1 (fit-to-screen no-scroll table layout), and M7.1 (referral rewards replacing daily check-in; migration `supabase/migrations/20261102170000_m7_1_referrals.sql` applied by the project lead 2026-11-02 with fixes) are complete.

@@ -1,4 +1,4 @@
-// Cloudflare Pages config: header and block-list parity with netlify.toml, and the
+// Cloudflare Pages config: header parity between _headers and shared/site-policy.js, and the
 // functions/_middleware.js behaviour (game gate, forced 404, security headers).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -7,22 +7,6 @@ import { SECURITY_HEADERS, BLOCKED, normalizePath, isBlocked } from "../../share
 import { onRequest } from "../../functions/_middleware.js";
 
 const read = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
-const toml = read("netlify.toml").split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
-const tomlBlocks = (name) => toml.split(/^\s*\[\[/m).slice(1).filter((p) => p.startsWith(name + "]]"));
-const tomlValue = (block, key) => {
-  const m = block.match(new RegExp(`^\\s*${key}\\s*=\\s*"(.*)"\\s*$`, "m"));
-  return m ? m[1] : null;
-};
-
-function netlifyHeaders() {
-  const all = tomlBlocks("headers").find((b) => tomlValue(b, "for") === "/*");
-  assert.ok(all, "netlify.toml has a /* headers block");
-  const values = all.split(/\[headers\.values\]/)[1];
-  const out = {};
-  for (const m of values.matchAll(/^\s*([A-Za-z-]+)\s*=\s*"(.*)"\s*$/gm)) out[m[1]] = m[2];
-  return out;
-}
-
 function cloudflareHeaders() {
   const rules = {};
   let current = null;
@@ -36,33 +20,10 @@ function cloudflareHeaders() {
   return rules;
 }
 
-test("_headers has exactly the netlify.toml /* headers, identical values", () => {
+test("_headers has exactly the middleware security headers, identical values", () => {
   const cf = cloudflareHeaders();
   assert.deepEqual(Object.keys(cf), ["/*"]);
-  assert.deepEqual(cf["/*"], netlifyHeaders());
-});
-
-test("middleware security headers equal netlify.toml", () => {
-  assert.deepEqual(SECURITY_HEADERS, netlifyHeaders());
-});
-
-test("netlify.toml has no other headers or redirects that Cloudflare would miss", () => {
-  assert.equal(tomlBlocks("headers").length, 1);
-  for (const r of tomlBlocks("redirects")) {
-    assert.equal(tomlValue(r, "to"), "/404.html");
-    assert.match(r, /^\s*status\s*=\s*404\s*$/m);
-    assert.match(r, /^\s*force\s*=\s*true\s*$/m);
-  }
-});
-
-test("block list equals the forced-404 list in netlify.toml", () => {
-  const netlify = tomlBlocks("redirects").map((b) => tomlValue(b, "from")).sort();
-  assert.deepEqual([...BLOCKED].sort(), netlify);
-});
-
-test("_redirects has no active rules (Pages cannot return 404 from _redirects)", () => {
-  const active = read("_redirects").split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"));
-  assert.deepEqual(active, []);
+  assert.deepEqual(cf["/*"], SECURITY_HEADERS);
 });
 
 test("path normalisation catches encoded, doubled, dotted and upper-case variants", () => {
@@ -150,7 +111,7 @@ test("valid cookie passes through, forged cookie does not, cookie signed with an
 
 test("blocked paths: 404 without calling next, even with a valid game cookie", async () => {
   const cookie = await cookieFrom();
-  for (const p of ["/docs/PROJECT.md", "/%64ocs/PROJECT.md", "/supabase/", "/netlify/edge-functions/game-gate.js",
+  for (const p of ["/docs/PROJECT.md", "/%64ocs/PROJECT.md", "/supabase/", "/shared/site-policy.js",
     "/functions/_middleware.js", "/AGENTS.md", "/_headers"]) {
     const { response, passed } = await run(get(p));
     assert.equal(passed, false, p); assert.equal(response.status, 404, p);
