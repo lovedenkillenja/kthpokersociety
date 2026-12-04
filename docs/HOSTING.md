@@ -8,14 +8,12 @@ The site (website + game) is served by **Cloudflare Pages**, project `kthpokerso
 3. Merge to `main` (fast-forward or merge commit, never force-push) and push. Cloudflare deploys `main` to kthpokersociety.se within about a minute.
 4. Delete the work branch.
 
-**Transition (until Love has done "Production branch" below):** production still deploys from `work/cloudflare`. Push live changes as `git push origin main main:work/cloudflare`.
-
-## Production branch (Love, one-time)
-Cloudflare dashboard → **Workers & Pages** → `kthpokersociety` → **Settings** → **Builds & deployments** (in some dashboards **Build** → **Branch control**) → **Production branch** → set to `main` → Save. Then deploy once: **Deployments** → latest `main` deployment → **Retry deployment** (or push any commit to `main`). Check kthpokersociety.se, then the agent deletes the branch `work/cloudflare`.
+## Production branch
+`main` (set by the agent with Love's permission on 2026-12-05; before that it was `work/cloudflare`). Changing it: Cloudflare dashboard → Workers & Pages → `kthpokersociety` → Settings → Build → Branch control → Edit. Ask Love first.
 
 ## Cloudflare settings that matter
 - **Secrets** (Settings → Variables and Secrets, Production and Preview, type Secret): `DEV_CODE` (game developer code) and `DEV_COOKIE_SECRET` (long random string). Missing either: the game gate stays closed for everyone (403). Never put the values in git, docs or chat. Secrets only apply to new deployments.
-- **Functions quota (free plan):** the middleware runs on every request (10 to 30 per page load), so the daily free quota is roughly 3,000 to 10,000 page views and resets at midnight UTC. Settings → Runtime sets what happens when it runs out: fail closed (whole site shows an error until reset; recommended while the game is gated) or fail open (gate and block list off). Which one is set now is UNVERIFIED: check the setting. The paid Workers plan removes the limit. Do not add a `_routes.json` exclude to save quota: encoded paths could then skip the middleware.
+- **Functions quota (free plan):** the middleware runs on every request (10 to 30 per page load), so the daily free quota is roughly 3,000 to 10,000 page views and resets at midnight UTC. Settings → Runtime → Fail open/closed sets what happens when it runs out: fail closed (whole site shows an error until reset) or fail open (the site stays up but the game gate and block list are off until reset). **Currently: Fail open** (seen 2026-12-05). Love's choice; the trade-off is site uptime against the game and repo files being reachable on a busy day. The paid Workers plan removes the limit. Do not add a `_routes.json` exclude to save quota: encoded paths could then skip the middleware.
 - **DNS:** the zone `kthpokersociety.se` is on Cloudflare (nameservers set at Loopia, the registrar). Custom domains `kthpokersociety.se` and `www.kthpokersociety.se` are attached to the Pages project. DNS or domain changes: ask Love first.
 - **Unknown paths** return `index.html` with status 200 (Pages single-page fallback, there is no `404.html`).
 

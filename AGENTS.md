@@ -12,7 +12,7 @@ Project overview, infrastructure map, current state and open issues: `docs/PROJE
 2. Turn a goal into small independent slices. For each slice write a self-contained brief: goal, files to touch, constraints that apply (below), acceptance check (a command or a visible result), and "report in at most 5 lines". Give workers the file paths, not file contents.
 3. Run independent slices in parallel on separate feature branches (`work/<topic>`, branched from `main`). Never let two workers edit the same file at once.
 4. Review by evidence: run `node --test`, open the page in a headless browser at 375px and 1280px width, check the branch preview (`https://<branch>.kthpokersociety.pages.dev`), read the diff (`git diff --stat` first). Do not trust a report you have not checked. Security-sensitive work (database, auth, chips, Edge Functions, middleware) gets a second independent review before it goes live.
-5. Merge to `main` only when checks pass, then delete the work branch. `main` deploys to the live site immediately (see `docs/HOSTING.md`; during the transition also push `main:work/cloudflare`).
+5. Merge to `main` only when checks pass, then delete the work branch. `main` deploys to the live site immediately (see `docs/HOSTING.md`).
 6. At the end of every session update `docs/PROJECT.md` sections 4 and 5 (current state, open issues; keep it short, move detail to topic docs or `docs/history/`) and report to Love.
 
 ## Practical tips that save tokens
