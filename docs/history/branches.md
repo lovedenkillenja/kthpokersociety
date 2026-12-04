@@ -1,6 +1,6 @@
-# Branches deleted in the cleanup of 2026-12-05
+# Old branches retired in the cleanup of 2026-12-05
 
-All work below was merged into the live site before deletion (checked with `git rev-list`; `poker-game` had two commits whose content was superseded by later versions on the live branch). Any of them can be restored with `git push origin <sha>:refs/heads/<name>` as long as GitHub keeps the commits (they stay reachable from `main` where merged).
+To be deleted on GitHub by Love (Branches page, trash icon); agents could not delete them through the session's GitHub proxy. All work below was merged into the live site before deletion (checked with `git rev-list`; `poker-game` had two commits whose content was superseded by later versions on the live branch). Any of them can be restored with `git push origin <sha>:refs/heads/<name>` as long as GitHub keeps the commits (they stay reachable from `main` where merged).
 
 | Branch | Last commit | Date | What it was |
 |---|---|---|---|

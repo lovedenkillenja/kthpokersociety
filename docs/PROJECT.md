@@ -43,9 +43,10 @@ Public values (fine in code): the two Supabase URLs and their publishable (anon)
 - Game complete (milestones M1 to M7.1, wave 2 table redesign, wave 3 chips/sound/animation, practice mode) but gated.
 - Edge Functions deployed: `table` v9 and `act` v9 (14 Nov), `welcome` v9 (16 Nov), `apply` v13 (16 Nov).
 - All migrations in `supabase/migrations/` are applied (see `docs/DATABASE.md` for which project each belongs to).
-- Cleanup 2026-12-05: Netlify config removed from the repo, prototype-era docs removed, old branches deleted (list in `docs/history/branches.md`), live branch is `main`.
+- Cleanup 2026-12-05: Netlify config removed from the repo, prototype-era docs removed, live branch is `main`. The Mac folder `~/Downloads/kth-poker-workspace` is a clean clone on `main` (pull before working there).
 
 ## 5. Open issues (highest priority first)
+0. **Love: delete the 13 old branches on GitHub** (list and reasons in `docs/history/branches.md`; agents in Claude Code sessions cannot delete branches through the GitHub proxy). github.com/lovedenkillenja/kthpokersociety → Branches → trash icon on each. Keep `main` and `work/cloudflare`.
 1. **Love: switch Cloudflare's production branch to `main`** (`docs/HOSTING.md`, "Production branch"). Until then the live site deploys from `work/cloudflare`, which is kept equal to `main`: push with `git push origin main main:work/cloudflare`. Afterwards delete `work/cloudflare` and drop that habit.
 2. **Love: delete the three Netlify projects** (`kthpokersociety`, `kthpokersociety-prototype-2`, `kthpokersociety-v3`). The old `kthpokersociety-v3` deploy still has the game behind its own gate; deleting it removes an unmaintained copy of the site.
 3. **Delete applications by early February 2027.** The privacy notice promises deletion within two months after recruitment closes (closed 2026-12-05) unless the person is accepted. Love decides who was accepted; then delete the other rows, their CV objects in `applicant-cvs` and their sheet rows. Also delete the leftover test CV object `c6932222-9e7d-4b9d-b0f4-bdd037e55a20.pdf` and the "ZZ Upload Test" sheet row.
