@@ -59,6 +59,7 @@ Branches in the repo:
 - The applications project had been paused by Supabase and was restored on 2026-11-13; it holds 2 older (test) applications.
 - The members database holds 10 accounts after the 2026-11-14 cleanup (see open issues).
 - The site is still `noindex` (search engines will not list it).
+- **Hosting (observed 2026-12-05): kthpokersociety.se is served by Cloudflare Pages, and its production branch appears to be `work/cloudflare`, not `v3-merged-design`** (a push to `v3-merged-design` only built a Cloudflare preview and a Netlify deploy; the live domain changed only after `work/cloudflare` was fast-forwarded). Until Love confirms or changes the Cloudflare setting, push live changes to both branches (`git push origin v3-merged-design v3-merged-design:work/cloudflare`).
 - **Team applications closed (2026-12-05).** `#roles` is now "Team roles" with a closed notice, the Apply buttons are removed, and the `#apply` section is `hidden` (form markup and JS kept). The `apply` Edge Function still accepts direct POSTs. To reopen: remove `hidden` on `#apply`, restore the Apply buttons and "Start your application" in `#roles`, and revert the nav/hero/FAQ/member-card copy (see commit "Close team applications").
 
 ## 5b. Wave 1 (merged to live 2026-11-14 through PR #2)
