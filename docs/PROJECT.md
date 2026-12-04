@@ -59,6 +59,7 @@ Branches in the repo:
 - The applications project had been paused by Supabase and was restored on 2026-11-13; it holds 2 older (test) applications.
 - The members database holds 10 accounts after the 2026-11-14 cleanup (see open issues).
 - The site is still `noindex` (search engines will not list it).
+- **Team applications closed (2026-12-05).** `#roles` is now "Team roles" with a closed notice, the Apply buttons are removed, and the `#apply` section is `hidden` (form markup and JS kept). The `apply` Edge Function still accepts direct POSTs. To reopen: remove `hidden` on `#apply`, restore the Apply buttons and "Start your application" in `#roles`, and revert the nav/hero/FAQ/member-card copy (see commit "Close team applications").
 
 ## 5b. Wave 1 (merged to live 2026-11-14 through PR #2)
 - `index.html` is now about 80 KB: board photos live in `assets/board/*.jpg` (the old "never print the base64 line" warning no longer applies). Skip link, canonical and OG tags, SRI on supabase-js (both pages).

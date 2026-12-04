@@ -314,6 +314,7 @@ legend { font-size: 0.9375rem; font-weight: 600; padding: 0; margin-bottom: 4px;
 main { min-height: 72vh; }
 .nav a[aria-current] { color: var(--paper); text-decoration: underline; text-underline-offset: 8px; text-decoration-color: var(--sky); text-decoration-thickness: 2px; }
 .apply-wrap { max-width: 760px; }
+.closed-notice { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid currentColor; border-radius: 10px; max-width: 62ch; }
 .apply-card { background: var(--deep); border: 1px solid var(--line); border-radius: 16px; padding: clamp(24px, 4vw, 44px); display: grid; gap: 20px; }
 .apply-card form { gap: 20px; }
 .field textarea { width: 100%; min-height: 150px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--control); background: var(--ink); color: var(--paper); font: 400 1rem/1.5 var(--font-body); resize: vertical; }
@@ -387,7 +388,7 @@ main { min-height: 72vh; }
       <a href="#about">About</a>
       <a href="#events">Events</a>
       <a href="#board">Board</a>
-      <a href="#roles">Open roles</a>
+      <a href="#roles">Team</a>
       <a href="#partners">Partners</a>
       <a href="#faq">FAQ</a>
       <span class="nav-soon" aria-disabled="true">Game <em>soon</em></span>
@@ -407,7 +408,7 @@ main { min-height: 72vh; }
         <p class="lede">KTH Poker Society is a student association at KTH for people who want to understand poker through strategy, probability and game theory.</p>
         <div class="btn-row">
           <button class="btn btn--primary" type="button" data-open-account>Become a member</button>
-          <a class="btn btn--ghost" href="#roles">Apply for a role</a>
+          <a class="btn btn--ghost" href="#roles">Our team roles</a>
         </div>
       </div>
       <figure class="tree-figure">
@@ -539,43 +540,38 @@ main { min-height: 72vh; }
   <section class="band band--light" id="roles" data-page="board" aria-labelledby="roles-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="roles-title">Open roles</h2>
-        <p class="lede">We're looking for people to build the society with us. You don't need to be a member to apply.</p>
+        <h2 id="roles-title">Team roles</h2>
+        <p class="lede">These are the roles that run the society.</p>
+        <p class="closed-notice" role="status"><strong>We're not accepting applications to the team right now.</strong> Follow us or become a member to hear when we open again.</p>
       </div>
       <ul class="roles">
         <li class="role">
           <h3>Poker Strategy &amp; Research</h3>
           <p>Explore strategy, probability and game theory. Run workshops and hand analysis sessions, and invite experienced players and guest speakers to share what they know.</p>
-          <a class="btn btn--ghost btn--small" href="#apply" data-role="Strategy &amp; Research" aria-label="Apply for Poker Strategy and Research">Apply</a>
         </li>
         <li class="role">
           <h3>Events &amp; Tournaments</h3>
           <p>Plan poker nights and tournaments, book venues, and own the rules, schedules and logistics on the day.</p>
-          <a class="btn btn--ghost btn--small" href="#apply" data-role="Events &amp; Tournaments" aria-label="Apply for Events and Tournaments">Apply</a>
         </li>
         <li class="role">
           <h3>Sponsorships &amp; Partnerships</h3>
           <p>Contact companies, write sponsorship proposals and build long-term partnerships.</p>
-          <a class="btn btn--ghost btn--small" href="#apply" data-role="Sponsorships &amp; Partnerships" aria-label="Apply for Sponsorships and Partnerships">Apply</a>
         </li>
         <li class="role">
           <h3>Marketing &amp; Community</h3>
           <p>Run our social media, create posts and designs, and keep members informed and involved.</p>
-          <a class="btn btn--ghost btn--small" href="#apply" data-role="Marketing &amp; Community" aria-label="Apply for Marketing and Community">Apply</a>
         </li>
         <li class="role">
           <h3>Tech &amp; Development</h3>
           <p>Build and maintain the website, the registration system and tools for poker analysis and simulation.</p>
-          <a class="btn btn--ghost btn--small" href="#apply" data-role="Tech &amp; Development" aria-label="Apply for Tech and Development">Apply</a>
         </li>
       </ul>
-      <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="#apply" data-role="">Start your application</a></div>
-      <p class="fineprint">Applications go straight to the recruitment team. Tell us which role you want and why.</p>
     </div>
   </section>
 
   
-  <section class="band" id="apply" aria-labelledby="apply-title" data-page="board">
+  <!-- Applications closed (Dec 2026): remove `hidden` below and restore the Apply buttons in #roles to reopen. -->
+  <section class="band" id="apply" aria-labelledby="apply-title" data-page="board" hidden>
     <div class="wrap apply-wrap">
       <div class="section-head">
         <h2 id="apply-title">Apply for a role</h2>
@@ -648,7 +644,7 @@ main { min-height: 72vh; }
         <details><summary>Do you play for money?</summary><p>No. We never take entry fees for games and nobody plays for stakes. Prizes, when there are any, come from partners.</p></details>
         <details><summary>Do I need to know how to play?</summary><p>No. Beginners are welcome, and we'll go through the basics. Experienced players are just as welcome.</p></details>
         <details><summary>Who can become a member?</summary><p>Any student at KTH. Others who share our interest in poker and strategy can join too.</p></details>
-        <details><summary>How do I apply for a role?</summary><p>Go to Open roles, press Apply and fill in the short application form. You don't need to be a member first.</p></details>
+        <details><summary>How do I apply for a role?</summary><p>We're not accepting applications to the team right now. Become a member and we'll let you know when we open again.</p></details>
       </div>
     </div>
   </section>
@@ -746,10 +742,9 @@ main { min-height: 72vh; }
           <dt>Email</dt><dd id="mv-email"></dd>
         </dl>
       </div>
-      <p class="hint" style="margin-top:16px">We'll email you when we announce events. Want to help run the society?</p>
+      <p class="hint" style="margin-top:16px">We'll email you when we announce events.</p>
       <div class="btn-row" style="margin-top:16px">
-        <a class="btn btn--primary btn--small" href="#roles" data-close>See open roles</a>
-        <button class="btn btn--ghost btn--small" type="button" id="logout-btn">Log out</button>
+                <button class="btn btn--ghost btn--small" type="button" id="logout-btn">Log out</button>
       </div>
     </div>
   </div>
