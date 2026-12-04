@@ -19,6 +19,6 @@ To be deleted on GitHub by Love (Branches page, trash icon); agents could not de
 | `work/welcome-ping` | `99e3d5e97f` | 2026-11-16 |`welcome` Edge Function |
 | `work/cleanup` | `b71ee31599` | 2026-12-05 | The cleanup itself (now in `main`) |
 
-`work/cloudflare` is kept until Cloudflare's production branch is switched to `main` (see `docs/HOSTING.md`), then deleted.
+| `work/cloudflare` | `d27acaf` | 2026-12-05 | Cloudflare production branch until 2026-12-05 (now `main`) |
 
 Last commit with the Netlify config (`netlify.toml`, `netlify/edge-functions/game-gate.js`) and the prototype-era docs: `a36081243d` (`v3-merged-design`, 2026-12-05).
