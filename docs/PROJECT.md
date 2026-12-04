@@ -54,7 +54,7 @@ Public values (fine in code): the two Supabase URLs and their publishable (anon)
 6. **`noindex`** in `index.html`: remove when Love wants the site in Google. Also: `404.html`, `og:image`, WebP board photos, replace `'unsafe-inline'` in `script-src`.
 7. **Applications database can pause** (free plan, rarely used now that applications are closed). Restore from the dashboard if needed before reopening applications.
 8. **Database hygiene (low risk):** `anon`/`authenticated` have broader table privileges than needed on `members`, `chip_balances`, `public_hands` and `board_applications` (RLS blocks misuse today); leaked-password protection is off (Love's call).
-9. **Content:** Adam Kango has initials instead of a photo; no event dates yet (Events section is an empty state).
+9. **Content:** no event dates yet (Events section is an empty state).
 10. **Tests:** 2 tests in `game/tests/apply-sheet.test.js` are reported as cancelled (timer-based "poster: times out" and the one after it); this predates the cleanup. Investigate.
 11. **Decisions for Love, no deadline:** GitHub repo public or private; what to do with `kthpokersociety.online`; whether the 11 non-KTH accounts stay; Cloudflare Functions limit fail open (site stays up, gate off when the free quota runs out) or fail closed.
 
